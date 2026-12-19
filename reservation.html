@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book Your Table | Live Table Reservation &mdash; Restaurant</title>
+  <meta name="description" content="Secure your table at Restaurant. Reserve for intimate dining, patio sunsets, or weekend gatherings." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@200;300;400;500;600;700&family=Italiana&family=Marcellus&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="dark-theme subpage-body">
+
+  <div class="scroll-progress-container">
+    <div class="scroll-progress-bar" id="scrollProgressBar"></div>
+  </div>
+  <canvas id="ambientCanvas" class="ambient-canvas"></canvas>
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- HEADER -->
+  <header class="header-nav" id="navbar">
+    <div class="nav-container">
+      <div class="nav-left">
+        <a href="index.html" class="logo-link">
+          <span class="logo-text">Restaurant</span>
+        </a>
+      </div>
+
+      <nav class="nav-center">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="about.html" class="nav-link">About Us</a></li>
+          <li><a href="menu.html" class="nav-link">Menu</a></li>
+          <li><a href="events.html" class="nav-link">Events</a></li>
+          <li><a href="gallery.html" class="nav-link">Gallery</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+          <li><a href="reservation.html" class="nav-link active">Reservation</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-right">
+        <a href="reservation.html" class="nav-cta-btn">Book Table</a>
+        <div class="hamburger" id="hamburger" aria-label="Toggle Navigation">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MOBILE DRAWER -->
+  <div class="mobile-drawer" id="mobileDrawer">
+    <div class="drawer-header">
+      <span class="drawer-logo">Restaurant</span>
+      <button class="drawer-close" id="drawerClose"><i class="fas fa-times"></i></button>
+    </div>
+    <ul class="drawer-links">
+      <li><a href="index.html" class="drawer-link">Home</a></li>
+      <li><a href="about.html" class="drawer-link">About Us</a></li>
+      <li><a href="menu.html" class="drawer-link">Menu</a></li>
+      <li><a href="events.html" class="drawer-link">Events</a></li>
+      <li><a href="gallery.html" class="drawer-link">Gallery</a></li>
+      <li><a href="contact.html" class="drawer-link">Contact</a></li>
+      <li><a href="reservation.html" class="drawer-link active">Reservation</a></li>
+    </ul>
+    <div class="drawer-footer">
+      <p class="drawer-phone">+380-777-77-77</p>
+      <p class="drawer-address">Kostandi, 7, Odesa, Ukraine</p>
+    </div>
+  </div>
+
+  <main>
+    <!-- PAGE HERO BANNER -->
+    <section class="subpage-hero" style="min-height: 40vh;">
+      <div class="subpage-hero-bg" style="background-image: url('images/reservation_bg.jpg');"></div>
+      <div class="subpage-hero-overlay"></div>
+      <div class="section-container subpage-hero-content">
+        <span class="section-badge scroll-reveal" data-anim="fade-down">Private Hospitality</span>
+        <h1 class="subpage-hero-title scroll-reveal" data-anim="fade-up">Book Your Table</h1>
+        <p class="subpage-hero-subtitle scroll-reveal" data-anim="fade-up">
+          Reserve your culinary experience in advance. We prepare personalized menus and table atmospheres for every distinguished guest.
+        </p>
+      </div>
+    </section>
+
+    <!-- LIVE RESERVATION FORM & SEATING ENGINE -->
+    <section class="reservation-section" style="padding: 60px 0 110px;">
+      <div class="section-container">
+        
+        <div class="res-form-glass-card scroll-reveal" data-anim="fade-up" style="max-width: 820px; margin: 0 auto; background: rgba(18, 20, 24, 0.85); backdrop-filter: blur(24px); border: 1px solid rgba(255,255,255,0.1); border-radius: 20px; padding: clamp(28px, 5vw, 56px); box-shadow: 0 30px 70px rgba(0,0,0,0.65);">
+          
+          <form id="dedicatedReservationForm">
+            <!-- Step 1: Preferred Atmosphere Zone -->
+            <div style="margin-bottom: 32px;">
+              <label style="display: block; font-family: var(--font-serif); font-size: 1.25rem; color: #fff; margin-bottom: 14px;">1. Choose Atmosphere Zone</label>
+              <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px;" id="zoneSelector">
+                <button type="button" class="zone-choice-btn active" data-zone="patio">The Coastal Patio</button>
+                <button type="button" class="zone-choice-btn" data-zone="conservatory">Conservatory</button>
+                <button type="button" class="zone-choice-btn" data-zone="cellar">Cellar &amp; Lounge</button>
+                <button type="button" class="zone-choice-btn" data-zone="terrace">Forest Terrace</button>
+              </div>
+            </div>
+
+            <!-- Step 2: Guest Details -->
+            <div style="margin-bottom: 28px;">
+              <label style="display: block; font-family: var(--font-serif); font-size: 1.25rem; color: #fff; margin-bottom: 14px;">2. Reservation Details</label>
+              <div class="res-form-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 18px;">
+                <div class="res-field-pill">
+                  <input type="text" id="pageResName" placeholder="Full Name" required />
+                </div>
+                <div class="res-field-pill">
+                  <select id="pageResPersons" style="width: 100%; height: 100%; background: transparent; border: none; color: #fff; font-size: 0.95rem; outline: none; padding: 0 16px; cursor: pointer;">
+                    <option value="1 Guest" style="background: #191b20; color: #fff;">1 Guest</option>
+                    <option value="2 Guests" selected style="background: #191b20; color: #fff;">2 Guests (Standard Table)</option>
+                    <option value="3 Guests" style="background: #191b20; color: #fff;">3 Guests</option>
+                    <option value="4 Guests" style="background: #191b20; color: #fff;">4 Guests (Family Table)</option>
+                    <option value="6 Guests" style="background: #191b20; color: #fff;">6 Guests (Celebration)</option>
+                    <option value="8+ Guests" style="background: #191b20; color: #fff;">8+ Guests (Private Area)</option>
+                  </select>
+                </div>
+                <div class="res-field-pill">
+                  <input type="date" id="pageResDate" required style="color-scheme: dark;" />
+                </div>
+                <div class="res-field-pill">
+                  <select id="pageResTiming" style="width: 100%; height: 100%; background: transparent; border: none; color: #fff; font-size: 0.95rem; outline: none; padding: 0 16px; cursor: pointer;">
+                    <option value="12:00 - Lunch" style="background: #191b20; color: #fff;">12:00 - Lunch Service</option>
+                    <option value="13:30 - Afternoon" style="background: #191b20; color: #fff;">13:30 - Afternoon</option>
+                    <option value="18:00 - Sunset" style="background: #191b20; color: #fff;">18:00 - Sunset Dining</option>
+                    <option value="19:30 - Dinner" selected style="background: #191b20; color: #fff;">19:30 - Prime Dinner</option>
+                    <option value="21:00 - Late Dinner" style="background: #191b20; color: #fff;">21:00 - Late Evening</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 3: Special Requests / Occasion -->
+            <div style="margin-bottom: 34px;">
+              <div class="res-field-pill" style="border-radius: 12px; height: auto; padding: 12px 18px;">
+                <input type="text" id="pageResNotes" placeholder="Special Occasion / Dietary requirements (e.g. Anniversary, Gluten-Free, Window Seat)" style="width: 100%; background: transparent; border: none; color: #fff; font-size: 0.88rem; outline: none;" />
+              </div>
+            </div>
+
+            <!-- Submit -->
+            <div style="text-align: center;">
+              <button type="submit" class="pill-outline-btn" style="padding: 14px 48px; background: #ffffff; color: #000000; font-weight: 500; font-size: 1rem; width: 100%; max-width: 380px;">
+                <span>Confirm Reservation</span>
+              </button>
+            </div>
+          </form>
+
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- CONFIRMATION TOAST -->
+  <div class="toast-notification" id="resToast">
+    <div class="toast-icon"><i class="fas fa-check-circle"></i></div>
+    <div class="toast-body">
+      <h4 class="toast-title">Reservation Confirmed</h4>
+      <p class="toast-text" id="toastMessage">Your table has been reserved. We look forward to welcoming you to Restaurant!</p>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer-section">
+    <div class="section-container">
+      <div class="footer-grid-wrapper">
+        <div class="footer-col-nav">
+          <ul class="footer-nav-list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="events.html">Events</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="reservation.html">Reservation</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col-newsletter">
+          <p class="news-line-1">Join our mailing list for updates,</p>
+          <p class="news-line-2">Get news &amp; offers events.</p>
+          <form class="footer-subscribe-form" id="newsletterForm">
+            <div class="subscribe-input-pill">
+              <input type="email" placeholder="Email" id="newsletterEmail" required />
+              <button type="submit" class="subscribe-pill-btn">Subscribe</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="footer-col-contacts">
+          <div class="contacts-title-wrap">
+            <span class="contacts-heading">Contacts</span>
+          </div>
+          <p class="contact-line contact-phone">+380-777-77-77</p>
+          <p class="contact-line contact-address">Kostandi, 7, Odesa, Ukraine</p>
+          <p class="contact-line contact-email">reservations@restaurant.com</p>
+          <div class="footer-social-icons">
+            <a href="#" class="social-icon" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-icon" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="social-icon" aria-label="Twitter"><i class="fab fa-x-twitter"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

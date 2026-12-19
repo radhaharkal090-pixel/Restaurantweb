@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Restaurant | Fine Dining & Atmosphere</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@200;300;400;500;600;700&family=Italiana&family=Marcellus&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+
+<body class="dark-theme">
+
+  <!-- SMOOTH SCROLL PROGRESS BAR -->
+  <div class="scroll-progress-container">
+    <div class="scroll-progress-bar" id="scrollProgressBar"></div>
+  </div>
+
+  <!-- CUSTOM LUXURY CURSOR -->
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- CANVAS PARTICLES (Salt & Golden Glimmer) -->
+  <canvas id="ambientCanvas"></canvas>
+
+  <!-- ==============================================
+       NAVBAR
+  ============================================== -->
+  <header class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#home" class="nav-logo">
+        <span class="logo-text">Restaurant</span>
+      </a>
+
+      <nav class="nav-menu" id="navMenu">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link active">Home</a></li>
+          <li><a href="about.html" class="nav-link">About Us</a></li>
+          <li><a href="menu.html" class="nav-link">Menu</a></li>
+          <li><a href="events.html" class="nav-link">Events</a></li>
+          <li><a href="gallery.html" class="nav-link">Gallery</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+          <li><a href="reservation.html" class="nav-link">Reservation</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-right">
+        <a href="reservation.html" class="nav-cta-btn">Book Table</a>
+        <div class="hamburger" id="hamburger" aria-label="Toggle Navigation">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MOBILE NAVIGATION DRAWER -->
+  <div class="mobile-drawer" id="mobileDrawer">
+    <div class="drawer-header">
+      <span class="drawer-logo">Restaurant</span>
+      <button class="drawer-close" id="drawerClose"><i class="fas fa-times"></i></button>
+    </div>
+    <ul class="drawer-links">
+      <li><a href="index.html" class="drawer-link active">Home</a></li>
+      <li><a href="about.html" class="drawer-link">About Us</a></li>
+      <li><a href="menu.html" class="drawer-link">Menu</a></li>
+      <li><a href="events.html" class="drawer-link">Events</a></li>
+      <li><a href="gallery.html" class="drawer-link">Gallery</a></li>
+      <li><a href="contact.html" class="drawer-link">Contact</a></li>
+      <li><a href="reservation.html" class="drawer-link">Reservation</a></li>
+    </ul>
+    <div class="drawer-footer">
+      <p class="drawer-phone">+380-777-77-77</p>
+      <p class="drawer-address">Kostandi, 7, Odesa, Ukraine</p>
+    </div>
+  </div>
+
+  <main>
+    <!-- ==============================================
+         1. HERO SECTION
+    ============================================== -->
+    <section class="hero-section" id="home">
+      <div class="hero-bg-texture"></div>
+
+      <div class="hero-container">
+        <!-- Left: Echo typography & CTA -->
+        <div class="hero-text-column">
+          <div class="echo-title-group" data-scroll-speed="0.8">
+            <!-- Welcome to -->
+            <div class="echo-word-wrapper">
+              <span class="echo-layer echo-layer-3" aria-hidden="true">Welcome to</span>
+              <span class="echo-layer echo-layer-2" aria-hidden="true">Welcome to</span>
+              <span class="echo-layer echo-layer-1" aria-hidden="true">Welcome to</span>
+              <h1 class="echo-main-word">Welcome to</h1>
+            </div>
+
+            <!-- Restaurant -->
+            <div class="echo-word-wrapper">
+              <span class="echo-layer echo-layer-3" aria-hidden="true">Restaurant</span>
+              <span class="echo-layer echo-layer-2" aria-hidden="true">Restaurant</span>
+              <span class="echo-layer echo-layer-1" aria-hidden="true">Restaurant</span>
+              <h2 class="echo-main-word">Restaurant</h2>
+            </div>
+          </div>
+
+          <div class="hero-cta-wrap">
+            <a href="#reservation" class="pill-outline-btn scroll-hover">
+              <span>Reservation</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right: Floating Skillet with interactive mouse parallax -->
+        <div class="hero-media-column">
+          <div class="skillet-parallax-box" id="skilletBox">
+            <div class="salt-scatter salt-scatter-1"></div>
+            <div class="salt-scatter salt-scatter-2"></div>
+            <img src="images/hero_pan_only.png" alt="Restaurant Pan Roast Skillet" class="skillet-img"
+              id="skilletImg" />
+            <div class="rosemary-floating" id="rosemarySprig"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scroll Indicator -->
+      <a href="#about" class="hero-scroll-down" aria-label="Scroll down">
+        <span class="mouse-icon"><span class="mouse-wheel"></span></span>
+      </a>
+    </section>
+
+    <!-- ==============================================
+         2. ABOUT SECTION (Restaurant space & Our Delicious Story)
+    ============================================== -->
+    <section class="about-section" id="about">
+      <div class="section-container">
+        <!-- Top Panoramic Banner with Mist/Smoke Effect -->
+        <div class="space-banner-wrapper scroll-reveal" data-anim="zoom-in">
+          <div class="space-banner-img-wrap">
+            <video class="space-banner-img space-banner-video" autoplay muted loop playsinline preload="auto" aria-label="Restaurant Space Ambiance Video">
+              <source src="videos/restaurant_space.mp4" type="video/mp4" />
+            </video>
+            <div class="space-banner-overlay"></div>
+            <div class="space-clouds-overlay"></div>
+            <h2 class="space-banner-title">Restaurant space</h2>
+          </div>
+        </div>
+
+        <!-- Two Column Content -->
+        <div class="story-grid">
+          <!-- Left: Text with Echo Subtitle -->
+          <div class="story-text-col scroll-reveal" data-anim="fade-up">
+            <span class="section-badge">Discover</span>
+            <div class="echo-story-title">
+              <span class="echo-story-layer echo-story-2" aria-hidden="true">Our Delicious Story</span>
+              <span class="echo-story-layer echo-story-1" aria-hidden="true">Our Delicious Story</span>
+              <h3 class="echo-story-main">Our Delicious Story</h3>
+            </div>
+            <p class="story-paragraph">
+              Restaurant is not just a place to dine, it is a paradise for your taste buds, a delight in the pristine
+              nature. Here you will get an unforgettable feeling of unity with the environment, elevated by handcrafted
+              culinary masterpieces.
+            </p>
+          </div>
+
+          <!-- Right: Grid Window Frame Image -->
+          <div class="story-media-col scroll-reveal" data-anim="fade-left">
+            <div class="window-frame-wrapper">
+              <img src="images/patio_cand2.jpg" alt="Restaurant Luxury Dining Room" class="window-frame-img" />
+              <div class="window-frame-border"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==============================================
+         3. MENU SECTION (Fabulous breakfasts & Heavenly snacks)
+    ============================================== -->
+    <section class="menu-section" id="menu">
+      <div class="section-container">
+        <!-- Header -->
+        <div class="menu-section-header">
+          <div class="menu-header-left scroll-reveal" data-anim="fade-right">
+            <span class="section-badge">Discover</span>
+            <h2 class="section-main-heading">Our Menu</h2>
+          </div>
+          <div class="menu-header-right scroll-reveal" data-anim="fade-left">
+            <p class="menu-intro-text">
+              Our team spent several months researching and testing various food concepts, ingredients, and recipes to
+              come up with the perfect menu. Now it consists of great variety of dishes, ensuring that everyone has
+              something to enjoy.
+            </p>
+          </div>
+        </div>
+
+        <!-- Menu Row 1: Fabulous breakfasts -->
+        <div class="dish-showcase-row dish-row-left scroll-reveal" data-anim="fade-up">
+          <div class="dish-plate-wrap" data-tilt>
+            <div class="plate-flour-splash"></div>
+            <img src="images/breakfast_plate.jpg" alt="Fabulous Breakfasts Plate"
+              class="dish-plate-img plate-rotate-scroll" />
+          </div>
+          <div class="dish-desc-wrap">
+            <h3 class="dish-title">Fabulous breakfasts</h3>
+            <p class="dish-subtitle">Served throughout the day, for true connoisseurs of late breakfasts.</p>
+            <button class="pill-outline-btn btn-view-menu" data-category="breakfast">
+              <span>View</span>
+              <i class="far fa-clipboard menu-btn-icon"></i>
+              <span>Menu</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Menu Row 2: Heavenly snacks -->
+        <div class="dish-showcase-row dish-row-right scroll-reveal" data-anim="fade-up">
+          <div class="dish-plate-wrap" data-tilt>
+            <div class="plate-flour-splash splash-alt"></div>
+            <img src="images/snacks_plate.jpg" alt="Heavenly Snacks Plate" class="dish-plate-img plate-rotate-scroll" />
+          </div>
+          <div class="dish-desc-wrap">
+            <h3 class="dish-title">Heavenly snacks</h3>
+            <p class="dish-subtitle">Fresh fruits from our garden perfectly complement the taste of craft cheeses of our
+              own production.</p>
+            <button class="pill-outline-btn btn-view-menu" data-category="snacks">
+              <span>View Menu</span>
+            </button>
+          </div>
+        </div>
+
+
+      </div>
+    </section>
+
+    <!-- ==============================================
+         4. SERVICES & EVENTS SECTION
+    ============================================== -->
+    <section class="services-section" id="events">
+      <div class="section-container">
+        <!-- Top services row -->
+        <div class="services-top-row">
+          <div class="services-text-col scroll-reveal" data-anim="fade-right">
+            <div class="underline-tag-wrap">
+              <span class="underline-tag">What we offer</span>
+            </div>
+            <h2 class="section-main-heading">Our Great Services</h2>
+            <p class="services-desc">
+              The atmosphere set the stage. It's about more than just a dining room away from your home. Food takes the
+              spotlight as guests.
+            </p>
+          </div>
+
+          <div class="services-icons-col scroll-reveal" data-anim="fade-left">
+            <!-- Icon 1: Events -->
+            <div class="service-icon-card">
+              <div class="svc-icon-box">
+                <i class="far fa-calendar-alt"></i>
+                <span class="icon-calendar-day">Fri</span>
+              </div>
+              <span class="svc-label">Events</span>
+            </div>
+
+            <!-- Icon 2: Special Menus -->
+            <div class="service-icon-card">
+              <div class="svc-icon-box">
+                <i class="fas fa-utensils"></i>
+              </div>
+              <span class="svc-label">Special Menus</span>
+            </div>
+
+            <!-- Icon 3: Delivery -->
+            <div class="service-icon-card">
+              <div class="svc-icon-box">
+                <i class="fas fa-map-marker-alt"></i>
+              </div>
+              <span class="svc-label">Delivery</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Featured Card: Upcoming Events -->
+        <div class="event-featured-card scroll-reveal" data-anim="fade-up">
+          <div class="event-card-left">
+            <span class="section-badge">Discover</span>
+            <h3 class="event-card-title">Upcoming Events</h3>
+            <p class="event-card-text">
+              You will meet interesting people under the atmosphere of live music and of course the accompaniment of
+              incredible dishes at our barbecue party or tastings of new dishes from the chef.
+            </p>
+            <div class="event-party-highlight">
+              <h4 class="party-name">Barbecue party</h4>
+              <span class="party-recurrence">(Search for new events every weekend)</span>
+            </div>
+            <a href="#reservation" class="pill-outline-btn event-reserve-btn">
+              <span>Book For Events</span>
+            </a>
+          </div>
+
+          <div class="event-card-right">
+            <video class="event-terrace-video" autoplay muted loop playsinline preload="auto"
+              aria-label="Upcoming Events Barbecue Party Video">
+              <source src="videos/upcoming_events.mp4" type="video/mp4" />
+            </video>
+            <div class="event-video-overlay"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==============================================
+         5. TESTIMONIALS SECTION (What Our Visitors Say)
+    ============================================== -->
+    <section class="reviews-section" id="reviews">
+      <div class="section-container">
+        <!-- Header with Slider Arrows -->
+        <div class="reviews-header">
+          <div class="reviews-header-left scroll-reveal" data-anim="fade-right">
+            <div class="underline-tag-wrap">
+              <span class="underline-tag">Learn more about</span>
+            </div>
+            <h2 class="section-main-heading">What Our Visitors Say</h2>
+          </div>
+
+          <div class="reviews-nav-arrows scroll-reveal" data-anim="fade-left">
+            <button class="review-arrow-btn" id="reviewPrevBtn" aria-label="Previous review">
+              <i class="fas fa-arrow-left"></i>
+            </button>
+            <div class="arrow-divider"></div>
+            <button class="review-arrow-btn" id="reviewNextBtn" aria-label="Next review">
+              <i class="fas fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Horizontal Review Carousel -->
+        <div class="reviews-track-container">
+          <div class="reviews-track" id="reviewsTrack">
+            <!-- Review 1: Maria -->
+            <div class="review-box">
+              <div class="review-top-bar">
+                <span class="reviewer-name">MARIA</span>
+                <div class="review-stars">
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="far fa-star"></i>
+                </div>
+              </div>
+              <p class="review-quote">
+                "I really love this place, it's cozy, stylish, and most importantly, very tasty. I really like natural
+                fruits and vegetables in dishes, as well as delicious cocktails and pasta."
+              </p>
+            </div>
+
+            <!-- Review 2: Andrew -->
+            <div class="review-box">
+              <div class="review-top-bar">
+                <span class="reviewer-name">ANDREW</span>
+                <div class="review-stars">
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                </div>
+              </div>
+              <p class="review-quote">
+                "There was pleasant music playing in the background and all the staff were very friendly. It's simply
+                beyond words. Service, food, drinks, desserts and atmosphere. There is everything you can dream of
+                here."
+              </p>
+            </div>
+
+            <!-- Review 3: Monica -->
+            <div class="review-box">
+              <div class="review-top-bar">
+                <span class="reviewer-name">MONICA</span>
+                <div class="review-stars">
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="far fa-star"></i>
+                </div>
+              </div>
+              <p class="review-quote">
+                "Excellent location of the restaurant. The whole family had dinner and everyone was very pleased. A very
+                cozy atmosphere and indescribable emotions of dinner in such a heavenly place. The food is excellent."
+              </p>
+            </div>
+
+            <!-- Review 4: David -->
+            <div class="review-box">
+              <div class="review-top-bar">
+                <span class="reviewer-name">DAVID</span>
+                <div class="review-stars">
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                </div>
+              </div>
+              <p class="review-quote">
+                "From the moment we walked in, the staff made us feel like royalty. The wagyu steak and truffle mushroom
+                dishes melted in our mouth. The wine pairing was exceptional."
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==============================================
+         6. RESERVATION SECTION (Book Your Table)
+    ============================================== -->
+    <section class="reservation-section" id="reservation">
+      <div class="reservation-backdrop">
+        <img src="images/reservation_bg.jpg" alt="Dining Room Atmosphere" class="res-bg-img" />
+        <div class="res-bg-dim"></div>
+      </div>
+
+      <div class="section-container relative-container">
+        <div class="reservation-center-box scroll-reveal" data-anim="zoom-in">
+          <span class="res-script-title">Reservation</span>
+          <h2 class="res-main-heading">Book Your Table</h2>
+
+          <form class="reservation-compact-form" id="bookTableForm">
+            <!-- Row 1: Name & Persons -->
+            <div class="form-compact-row">
+              <div class="input-pill-wrap">
+                <input type="text" id="resName" name="name" placeholder="Name" required />
+              </div>
+              <div class="input-pill-wrap">
+                <input type="text" id="resPersons" name="persons" placeholder="Persons" required />
+              </div>
+            </div>
+
+            <!-- Row 2: Timing & Date -->
+            <div class="form-compact-row">
+              <div class="input-pill-wrap">
+                <input type="text" id="resTiming" name="timing" placeholder="Timing (e.g. 19:30)" required />
+              </div>
+              <div class="input-pill-wrap">
+                <input type="text" id="resDate" name="date" placeholder="Date (DD.MM.YYYY)" required />
+              </div>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="form-submit-row">
+              <button type="submit" class="pill-outline-btn btn-submit-res">
+                <span>Book A Table</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==============================================
+       7. FOOTER
+  ============================================== -->
+  <footer class="footer-section">
+    <div class="section-container">
+      <div class="footer-grid-wrapper">
+        <!-- Col 1: Navigation links -->
+        <div class="footer-col-nav">
+          <ul class="footer-nav-list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="events.html">Events</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="reservation.html">Reservation</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 2: Newsletter center -->
+        <div class="footer-col-newsletter">
+          <p class="news-line-1">Join our mailing list for updates,</p>
+          <p class="news-line-2">Get news &amp; offers events.</p>
+
+          <form class="footer-subscribe-form" id="newsletterForm">
+            <div class="subscribe-input-pill">
+              <input type="email" placeholder="Email" id="newsletterEmail" required />
+              <button type="submit" class="subscribe-pill-btn">Subscribe</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Col 3: Contacts -->
+        <div class="footer-col-contacts">
+          <div class="contacts-title-wrap">
+            <span class="contacts-heading">Contacts</span>
+          </div>
+          <p class="contact-line contact-phone">+380-777-77-77</p>
+          <p class="contact-line contact-address">Kostandi, 7, Odesa, Ukraine</p>
+          <p class="contact-line contact-email">reservations@restaurant.com</p>
+
+          <div class="footer-social-icons">
+            <a href="#" class="social-icon" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-icon" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="social-icon" aria-label="Twitter"><i class="fab fa-x-twitter"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==============================================
+       MODALS & FEEDBACK
+  ============================================== -->
+  <!-- 1. Interactive Menu Modal -->
+  <div class="luxury-modal" id="menuModal" aria-hidden="true">
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-window">
+      <button class="modal-close-btn" id="modalCloseBtn"><i class="fas fa-times"></i></button>
+      <div class="modal-content-area" id="modalContent">
+        <!-- Populated via JavaScript -->
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Reservation Confirmation Toast -->
+  <div class="toast-notification" id="resToast">
+    <div class="toast-icon"><i class="fas fa-check-circle"></i></div>
+    <div class="toast-body">
+      <h4 class="toast-title">Reservation Confirmed</h4>
+      <p class="toast-text" id="toastMessage">Your table has been reserved. We look forward to welcoming you to
+        Restaurant!</p>
+    </div>
+  </div>
+
+  <!-- ==============================================
+       SCRIPTS
+  ============================================== -->
+  <script src="script.js"></script>
+</body>
+
+</html>

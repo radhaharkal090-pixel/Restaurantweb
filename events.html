@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Services &amp; Events | Barbecue Party &amp; Special Menus &mdash; Restaurant</title>
+  <meta name="description"
+    content="Discover our events: Sunset Barbecue party, live jazz sessions, chef tastings, private celebrations and gourmet catering at Restaurant." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@200;300;400;500;600;700&family=Italiana&family=Marcellus&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="dark-theme subpage-body">
+
+  <div class="scroll-progress-container">
+    <div class="scroll-progress-bar" id="scrollProgressBar"></div>
+  </div>
+  <canvas id="ambientCanvas" class="ambient-canvas"></canvas>
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- HEADER -->
+  <header class="header-nav" id="navbar">
+    <div class="nav-container">
+      <div class="nav-left">
+        <a href="index.html" class="logo-link">
+          <span class="logo-text">Restaurant</span>
+        </a>
+      </div>
+
+      <nav class="nav-center">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="about.html" class="nav-link">About Us</a></li>
+          <li><a href="menu.html" class="nav-link">Menu</a></li>
+          <li><a href="events.html" class="nav-link active">Events</a></li>
+          <li><a href="gallery.html" class="nav-link">Gallery</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+          <li><a href="reservation.html" class="nav-link">Reservation</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-right">
+        <a href="reservation.html" class="nav-cta-btn">Book Table</a>
+        <div class="hamburger" id="hamburger" aria-label="Toggle Navigation">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MOBILE DRAWER -->
+  <div class="mobile-drawer" id="mobileDrawer">
+    <div class="drawer-header">
+      <span class="drawer-logo">Restaurant</span>
+      <button class="drawer-close" id="drawerClose"><i class="fas fa-times"></i></button>
+    </div>
+    <ul class="drawer-links">
+      <li><a href="index.html" class="drawer-link">Home</a></li>
+      <li><a href="about.html" class="drawer-link">About Us</a></li>
+      <li><a href="menu.html" class="drawer-link">Menu</a></li>
+      <li><a href="events.html" class="drawer-link active">Events</a></li>
+      <li><a href="gallery.html" class="drawer-link">Gallery</a></li>
+      <li><a href="contact.html" class="drawer-link">Contact</a></li>
+      <li><a href="reservation.html" class="drawer-link">Reservation</a></li>
+    </ul>
+    <div class="drawer-footer">
+      <p class="drawer-phone">+380-777-77-77</p>
+      <p class="drawer-address">Kostandi, 7, Odesa, Ukraine</p>
+    </div>
+  </div>
+
+  <main>
+    <!-- PAGE HERO BANNER -->
+    <section class="subpage-hero">
+      <video class="subpage-hero-bg subpage-hero-video" autoplay muted loop playsinline preload="auto" aria-label="Services and Events Video">
+        <source src="videos/services_events.mp4" type="video/mp4" />
+      </video>
+      <div class="subpage-hero-overlay"></div>
+      <div class="section-container subpage-hero-content">
+        <span class="section-badge scroll-reveal" data-anim="fade-down">What We Offer</span>
+        <h1 class="subpage-hero-title scroll-reveal" data-anim="fade-up">Services &amp; Events</h1>
+        <p class="subpage-hero-subtitle scroll-reveal" data-anim="fade-up">
+          The atmosphere sets the stage. Beyond an ordinary dining room &mdash; music, nature, and unforgettable weekend
+          gatherings where food takes the spotlight.
+        </p>
+      </div>
+    </section>
+
+    <!-- CORE SERVICES OVERVIEW -->
+    <section class="services-section" style="padding-top: 70px;">
+      <div class="section-container">
+        <div class="services-top-row">
+          <div class="services-text-col scroll-reveal" data-anim="fade-right">
+            <div class="underline-tag-wrap">
+              <span class="underline-tag">What we offer</span>
+            </div>
+            <h2 class="section-main-heading">Our Great Services</h2>
+            <p class="services-desc">
+              The atmosphere sets the stage. It's about more than just a dining room away from your home. Food takes the
+              spotlight as guests gather under warm lantern glow.
+            </p>
+          </div>
+
+          <div class="services-icons-col scroll-reveal" data-anim="fade-left">
+            <div class="service-icon-card" data-tilt>
+              <div class="svc-icon-box">
+                <i class="far fa-calendar-alt"></i>
+                <span class="icon-calendar-day">Fri</span>
+              </div>
+              <span class="svc-label">Events</span>
+            </div>
+            <div class="service-icon-card" data-tilt>
+              <div class="svc-icon-box">
+                <i class="fas fa-utensils"></i>
+              </div>
+              <span class="svc-label">Special Menus</span>
+            </div>
+            <div class="service-icon-card" data-tilt>
+              <div class="svc-icon-box">
+                <i class="fas fa-map-marker-alt"></i>
+              </div>
+              <span class="svc-label">Delivery</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- FEATURED UPCOMING EVENT CARD (Matches video) -->
+        <div class="upcoming-event-card scroll-reveal" data-anim="zoom-in" style="margin-top: 60px;">
+          <div class="event-card-inner">
+            <div class="event-content-left">
+              <span class="event-badge">Discover</span>
+              <h3 class="event-title">Upcoming Events</h3>
+              <p class="event-desc">
+                You will meet interesting people under the atmosphere of live music and of course the accompaniment of
+                incredible dishes at our barbecue party or tastings of new dishes from the chef.
+              </p>
+              <h4 class="event-highlight-name">Barbecue party</h4>
+              <p class="event-recurrence">(Search for new events every weekend)</p>
+              <div style="margin-top: 24px;">
+                <a href="reservation.html" class="pill-outline-btn" style="padding: 10px 30px;">
+                  <span>RSVP For Next Barbecue</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="event-media-right">
+              <div class="event-terrace-img-wrapper" data-tilt>
+                <video class="event-terrace-video" autoplay muted loop playsinline preload="auto"
+                  aria-label="Upcoming Events Barbecue Party Video">
+                  <source src="videos/upcoming_events.mp4" type="video/mp4" />
+                </video>
+                <div class="event-video-overlay"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- UPCOMING CALENDAR SCHEDULE GRID -->
+        <div style="margin-top: 90px;">
+          <div style="text-align: center; margin-bottom: 48px;">
+            <span class="section-badge">Calendar Schedule</span>
+            <h2 class="section-main-heading">Weekend Special Gatherings</h2>
+          </div>
+
+          <div
+            style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 30px;">
+            <!-- Event 1 -->
+            <div class="service-icon-card" data-tilt
+              style="text-align: left; padding: 32px; background: rgba(22, 24, 29, 0.7); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px;">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+                <span
+                  style="font-size: 0.78rem; text-transform: uppercase; color: #d1b468; letter-spacing: 1.5px; font-weight: 600;">Every
+                  Friday &bull; 19:00</span>
+                <span
+                  style="padding: 3px 10px; background: rgba(198,168,88,0.15); color: #d1b468; border-radius: 12px; font-size: 0.75rem;">Live
+                  Jazz</span>
+              </div>
+              <h3 style="font-family: var(--font-serif); font-size: 1.6rem; color: #fff; margin-bottom: 10px;">Sunset
+                Acoustic Sessions</h3>
+              <p style="font-size: 0.88rem; color: var(--text-dim); line-height: 1.7; margin-bottom: 20px;">
+                Intimate acoustic performances by regional Mediterranean jazz ensembles accompanied by sommelier cellar
+                tastings and oysters.
+              </p>
+              <a href="reservation.html"
+                style="font-size: 0.82rem; color: #d1b468; text-decoration: none; font-weight: 500; display: inline-flex; align-items: center; gap: 8px;">
+                <span>Reserve A Table</span> <i class="fas fa-arrow-right"></i>
+              </a>
+            </div>
+
+            <!-- Event 2 -->
+            <div class="service-icon-card" data-tilt
+              style="text-align: left; padding: 32px; background: rgba(22, 24, 29, 0.7); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px;">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+                <span
+                  style="font-size: 0.78rem; text-transform: uppercase; color: #d1b468; letter-spacing: 1.5px; font-weight: 600;">Every
+                  Saturday &bull; 17:00</span>
+                <span
+                  style="padding: 3px 10px; background: rgba(198,168,88,0.15); color: #d1b468; border-radius: 12px; font-size: 0.75rem;">Open
+                  Terrace</span>
+              </div>
+              <h3 style="font-family: var(--font-serif); font-size: 1.6rem; color: #fff; margin-bottom: 10px;">Terrace
+                Charcoal Barbecue</h3>
+              <p style="font-size: 0.88rem; color: var(--text-dim); line-height: 1.7; margin-bottom: 20px;">
+                Whole-roasted prime cuts, wood-fired rosemary skewers, and botanical craft cocktails grilled right
+                before your eyes in our mountain forest pavilion.
+              </p>
+              <a href="reservation.html"
+                style="font-size: 0.82rem; color: #d1b468; text-decoration: none; font-weight: 500; display: inline-flex; align-items: center; gap: 8px;">
+                <span>Reserve A Table</span> <i class="fas fa-arrow-right"></i>
+              </a>
+            </div>
+
+            <!-- Event 3 -->
+            <div class="service-icon-card" data-tilt
+              style="text-align: left; padding: 32px; background: rgba(22, 24, 29, 0.7); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px;">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+                <span
+                  style="font-size: 0.78rem; text-transform: uppercase; color: #d1b468; letter-spacing: 1.5px; font-weight: 600;">Every
+                  Sunday &bull; 13:00</span>
+                <span
+                  style="padding: 3px 10px; background: rgba(198,168,88,0.15); color: #d1b468; border-radius: 12px; font-size: 0.75rem;">Chef's
+                  Special</span>
+              </div>
+              <h3 style="font-family: var(--font-serif); font-size: 1.6rem; color: #fff; margin-bottom: 10px;">Sommelier
+                Grand Tasting</h3>
+              <p style="font-size: 0.88rem; color: var(--text-dim); line-height: 1.7; margin-bottom: 20px;">
+                A 6-course seasonal degustation menu with rare vintage wine pairings guided in person by our Executive
+                Sommelier.
+              </p>
+              <a href="reservation.html"
+                style="font-size: 0.82rem; color: #d1b468; text-decoration: none; font-weight: 500; display: inline-flex; align-items: center; gap: 8px;">
+                <span>Reserve A Table</span> <i class="fas fa-arrow-right"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- CONFIRMATION TOAST -->
+  <div class="toast-notification" id="resToast">
+    <div class="toast-icon"><i class="fas fa-check-circle"></i></div>
+    <div class="toast-body">
+      <h4 class="toast-title">Notification</h4>
+      <p class="toast-text" id="toastMessage">Thank you for connecting with Restaurant.</p>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer-section">
+    <div class="section-container">
+      <div class="footer-grid-wrapper">
+        <div class="footer-col-nav">
+          <ul class="footer-nav-list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="events.html">Events</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="reservation.html">Reservation</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col-newsletter">
+          <p class="news-line-1">Join our mailing list for updates,</p>
+          <p class="news-line-2">Get news &amp; offers events.</p>
+          <form class="footer-subscribe-form" id="newsletterForm">
+            <div class="subscribe-input-pill">
+              <input type="email" placeholder="Email" id="newsletterEmail" required />
+              <button type="submit" class="subscribe-pill-btn">Subscribe</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="footer-col-contacts">
+          <div class="contacts-title-wrap">
+            <span class="contacts-heading">Contacts</span>
+          </div>
+          <p class="contact-line contact-phone">+380-777-77-77</p>
+          <p class="contact-line contact-address">Kostandi, 7, Odesa, Ukraine</p>
+          <p class="contact-line contact-email">reservations@restaurant.com</p>
+          <div class="footer-social-icons">
+            <a href="#" class="social-icon" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-icon" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="social-icon" aria-label="Twitter"><i class="fab fa-x-twitter"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

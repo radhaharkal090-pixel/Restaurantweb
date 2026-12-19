@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gallery | 3D Visual Atmosphere &amp; Culinary Art &mdash; Restaurant</title>
+  <meta name="description" content="Immerse yourself in our visual gallery: 3D rendered spaces, Mediterranean patio, botanical conservatory, and artisanal culinary dishes." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@200;300;400;500;600;700&family=Italiana&family=Marcellus&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="dark-theme subpage-body">
+
+  <div class="scroll-progress-container">
+    <div class="scroll-progress-bar" id="scrollProgressBar"></div>
+  </div>
+  <canvas id="ambientCanvas" class="ambient-canvas"></canvas>
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- HEADER -->
+  <header class="header-nav" id="navbar">
+    <div class="nav-container">
+      <div class="nav-left">
+        <a href="index.html" class="logo-link">
+          <span class="logo-text">Restaurant</span>
+        </a>
+      </div>
+
+      <nav class="nav-center">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="about.html" class="nav-link">About Us</a></li>
+          <li><a href="menu.html" class="nav-link">Menu</a></li>
+          <li><a href="events.html" class="nav-link">Events</a></li>
+          <li><a href="gallery.html" class="nav-link active">Gallery</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+          <li><a href="reservation.html" class="nav-link">Reservation</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-right">
+        <a href="reservation.html" class="nav-cta-btn">Book Table</a>
+        <div class="hamburger" id="hamburger" aria-label="Toggle Navigation">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MOBILE DRAWER -->
+  <div class="mobile-drawer" id="mobileDrawer">
+    <div class="drawer-header">
+      <span class="drawer-logo">Restaurant</span>
+      <button class="drawer-close" id="drawerClose"><i class="fas fa-times"></i></button>
+    </div>
+    <ul class="drawer-links">
+      <li><a href="index.html" class="drawer-link">Home</a></li>
+      <li><a href="about.html" class="drawer-link">About Us</a></li>
+      <li><a href="menu.html" class="drawer-link">Menu</a></li>
+      <li><a href="events.html" class="drawer-link">Events</a></li>
+      <li><a href="gallery.html" class="drawer-link active">Gallery</a></li>
+      <li><a href="contact.html" class="drawer-link">Contact</a></li>
+      <li><a href="reservation.html" class="drawer-link">Reservation</a></li>
+    </ul>
+    <div class="drawer-footer">
+      <p class="drawer-phone">+380-777-77-77</p>
+      <p class="drawer-address">Kostandi, 7, Odesa, Ukraine</p>
+    </div>
+  </div>
+
+  <main>
+    <!-- PAGE HERO BANNER -->
+    <section class="subpage-hero">
+      <video class="subpage-hero-bg subpage-hero-video" autoplay muted loop playsinline preload="auto" aria-label="Atmosphere and Art Culinary Video">
+        <source src="videos/atmosphere_art.mp4" type="video/mp4" />
+      </video>
+      <div class="subpage-hero-overlay"></div>
+      <div class="section-container subpage-hero-content">
+        <span class="section-badge scroll-reveal" data-anim="fade-down">Visual Harmony</span>
+        <h1 class="subpage-hero-title scroll-reveal" data-anim="fade-up">Atmosphere &amp; Art</h1>
+        <p class="subpage-hero-subtitle scroll-reveal" data-anim="fade-up">
+          Explore our visual journey through Mediterranean sunlight, architectural glass sanctuaries, and meticulous culinary presentations.
+        </p>
+      </div>
+    </section>
+
+    <!-- GALLERY GRID SECTION -->
+    <section class="gallery-section" style="padding: 70px 0 110px;">
+      <div class="section-container">
+        
+        <!-- Filter Tabs -->
+        <div style="display: flex; justify-content: center; gap: 12px; margin-bottom: 50px; flex-wrap: wrap;">
+          <button class="menu-cat-btn active gallery-filter-btn" data-filter="all">All Visuals</button>
+          <button class="menu-cat-btn gallery-filter-btn" data-filter="ambiance">Atmosphere &amp; Architecture</button>
+          <button class="menu-cat-btn gallery-filter-btn" data-filter="dishes">Gourmet Dishes</button>
+          <button class="menu-cat-btn gallery-filter-btn" data-filter="terrace">Outdoor &amp; Terrace</button>
+        </div>
+
+        <!-- 3D Masonry Grid -->
+        <div class="gallery-3d-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 350px), 1fr)); gap: 28px;">
+          
+          <!-- Item 1: Botanical Patio -->
+          <div class="gallery-card" data-cat="ambiance terrace" data-tilt style="position: relative; border-radius: 14px; overflow: hidden; background: #18191d; border: 1px solid rgba(255,255,255,0.08); aspect-ratio: 16/10; cursor: pointer;">
+            <img src="images/patio_cand1.jpg" alt="Botanical Conservatory Patio" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease;" />
+            <div class="gallery-card-caption" style="position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0,0,0,0.85) 0%, transparent 60%); display: flex; flex-direction: column; justify-content: flex-end; padding: 24px; opacity: 0; transition: opacity 0.3s ease;">
+              <span style="font-size: 0.72rem; text-transform: uppercase; color: #d1b468; letter-spacing: 1.5px;">Architecture &bull; Morning Light</span>
+              <h3 style="font-family: var(--font-serif); font-size: 1.4rem; color: #fff; margin-top: 4px;">Botanical Conservatory Patio</h3>
+            </div>
+          </div>
+
+          <!-- Item 2: Skillet Pan -->
+          <div class="gallery-card" data-cat="dishes" data-tilt style="position: relative; border-radius: 14px; overflow: hidden; background: #18191d; border: 1px solid rgba(255,255,255,0.08); aspect-ratio: 16/10; cursor: pointer;">
+            <img src="images/hero_pan.jpg" alt="Cast-Iron Roasted Cutlet" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease;" />
+            <div class="gallery-card-caption" style="position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0,0,0,0.85) 0%, transparent 60%); display: flex; flex-direction: column; justify-content: flex-end; padding: 24px; opacity: 0; transition: opacity 0.3s ease;">
+              <span style="font-size: 0.72rem; text-transform: uppercase; color: #d1b468; letter-spacing: 1.5px;">Culinary Masterpiece</span>
+              <h3 style="font-family: var(--font-serif); font-size: 1.4rem; color: #fff; margin-top: 4px;">Prime Roast Skillet</h3>
+            </div>
+          </div>
+
+          <!-- Item 3: Brass & Wine Lounge -->
+          <div class="gallery-card" data-cat="ambiance" data-tilt style="position: relative; border-radius: 14px; overflow: hidden; background: #18191d; border: 1px solid rgba(255,255,255,0.08); aspect-ratio: 16/10; cursor: pointer;">
+            <img src="images/patio_cand2.jpg" alt="Sommelier Wine Cellar & Brass Lounge" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease;" />
+            <div class="gallery-card-caption" style="position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0,0,0,0.85) 0%, transparent 60%); display: flex; flex-direction: column; justify-content: flex-end; padding: 24px; opacity: 0; transition: opacity 0.3s ease;">
+              <span style="font-size: 0.72rem; text-transform: uppercase; color: #d1b468; letter-spacing: 1.5px;">Cellar &amp; Lounge</span>
+              <h3 style="font-family: var(--font-serif); font-size: 1.4rem; color: #fff; margin-top: 4px;">Sommelier Brass Dining Hall</h3>
+            </div>
+          </div>
+
+          <!-- Item 4: Charcoal Ribs -->
+          <div class="gallery-card" data-cat="dishes" data-tilt style="position: relative; border-radius: 14px; overflow: hidden; background: #18191d; border: 1px solid rgba(255,255,255,0.08); aspect-ratio: 16/10; cursor: pointer;">
+            <img src="images/steak_plate.jpg" alt="Charcoal-Grilled Prime Ribs" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease;" />
+            <div class="gallery-card-caption" style="position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0,0,0,0.85) 0%, transparent 60%); display: flex; flex-direction: column; justify-content: flex-end; padding: 24px; opacity: 0; transition: opacity 0.3s ease;">
+              <span style="font-size: 0.72rem; text-transform: uppercase; color: #d1b468; letter-spacing: 1.5px;">Wood-Fired Grill</span>
+              <h3 style="font-family: var(--font-serif); font-size: 1.4rem; color: #fff; margin-top: 4px;">Charcoal-Glazed Prime Ribs</h3>
+            </div>
+          </div>
+
+          <!-- Item 5: Twilight Terrace Pavilion -->
+          <div class="gallery-card" data-cat="ambiance terrace" data-tilt style="position: relative; border-radius: 14px; overflow: hidden; background: #18191d; border: 1px solid rgba(255,255,255,0.08); aspect-ratio: 16/10; cursor: pointer;">
+            <img src="images/window_cand2.jpg" alt="Twilight Terrace Pavilion" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease;" />
+            <div class="gallery-card-caption" style="position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0,0,0,0.85) 0%, transparent 60%); display: flex; flex-direction: column; justify-content: flex-end; padding: 24px; opacity: 0; transition: opacity 0.3s ease;">
+              <span style="font-size: 0.72rem; text-transform: uppercase; color: #d1b468; letter-spacing: 1.5px;">Evening Celebrations</span>
+              <h3 style="font-family: var(--font-serif); font-size: 1.4rem; color: #fff; margin-top: 4px;">Twilight Terrace Pavilion</h3>
+            </div>
+          </div>
+
+          <!-- Item 6: Avocado & Egg Tartine -->
+          <div class="gallery-card" data-cat="dishes" data-tilt style="position: relative; border-radius: 14px; overflow: hidden; background: #18191d; border: 1px solid rgba(255,255,255,0.08); aspect-ratio: 16/10; cursor: pointer;">
+            <img src="images/bf_cand2.jpg" alt="Artisanal Avocado & Soft-Boiled Egg Tartine" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease;" />
+            <div class="gallery-card-caption" style="position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0,0,0,0.85) 0%, transparent 60%); display: flex; flex-direction: column; justify-content: flex-end; padding: 24px; opacity: 0; transition: opacity 0.3s ease;">
+              <span style="font-size: 0.72rem; text-transform: uppercase; color: #d1b468; letter-spacing: 1.5px;">All-Day Breakfast</span>
+              <h3 style="font-family: var(--font-serif); font-size: 1.4rem; color: #fff; margin-top: 4px;">Organic Egg &amp; Avocado Tartine</h3>
+            </div>
+          </div>
+
+          <!-- Item 7: Sunlit Timber Dining Hall -->
+          <div class="gallery-card" data-cat="ambiance terrace" data-tilt style="position: relative; border-radius: 14px; overflow: hidden; background: #18191d; border: 1px solid rgba(255,255,255,0.08); aspect-ratio: 16/10; cursor: pointer;">
+            <img src="images/patio_cand3.jpg" alt="Sunlit Timber & Glass Dining Hall" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease;" />
+            <div class="gallery-card-caption" style="position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0,0,0,0.85) 0%, transparent 60%); display: flex; flex-direction: column; justify-content: flex-end; padding: 24px; opacity: 0; transition: opacity 0.3s ease;">
+              <span style="font-size: 0.72rem; text-transform: uppercase; color: #d1b468; letter-spacing: 1.5px;">Main Sanctuary</span>
+              <h3 style="font-family: var(--font-serif); font-size: 1.4rem; color: #fff; margin-top: 4px;">Timber &amp; Glass Dining Hall</h3>
+            </div>
+          </div>
+
+          <!-- Item 8: Artisanal Dessert -->
+          <div class="gallery-card" data-cat="dishes" data-tilt style="position: relative; border-radius: 14px; overflow: hidden; background: #18191d; border: 1px solid rgba(255,255,255,0.08); aspect-ratio: 16/10; cursor: pointer;">
+            <img src="images/dessert_plate.jpg" alt="Artisanal Chocolate Pastry" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease;" />
+            <div class="gallery-card-caption" style="position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0,0,0,0.85) 0%, transparent 60%); display: flex; flex-direction: column; justify-content: flex-end; padding: 24px; opacity: 0; transition: opacity 0.3s ease;">
+              <span style="font-size: 0.72rem; text-transform: uppercase; color: #d1b468; letter-spacing: 1.5px;">Patisserie</span>
+              <h3 style="font-family: var(--font-serif); font-size: 1.4rem; color: #fff; margin-top: 4px;">Artisanal Glazed Pastry</h3>
+            </div>
+          </div>
+
+          <!-- Item 9: Fresh Baguette Panini -->
+          <div class="gallery-card" data-cat="dishes" data-tilt style="position: relative; border-radius: 14px; overflow: hidden; background: #18191d; border: 1px solid rgba(255,255,255,0.08); aspect-ratio: 16/10; cursor: pointer;">
+            <img src="images/bf_cand3.jpg" alt="Fresh Baguette & Herb Panini" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease;" />
+            <div class="gallery-card-caption" style="position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0,0,0,0.85) 0%, transparent 60%); display: flex; flex-direction: column; justify-content: flex-end; padding: 24px; opacity: 0; transition: opacity 0.3s ease;">
+              <span style="font-size: 0.72rem; text-transform: uppercase; color: #d1b468; letter-spacing: 1.5px;">Bakery &amp; Garden</span>
+              <h3 style="font-family: var(--font-serif); font-size: 1.4rem; color: #fff; margin-top: 4px;">Artisanal Sourdough Panini</h3>
+            </div>
+          </div>
+
+        </div>
+
+        <div style="text-align: center; margin-top: 60px;">
+          <a href="reservation.html" class="pill-outline-btn" style="padding: 12px 38px;">
+            <span>Reserve A Table in Any Space</span>
+          </a>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- CONFIRMATION TOAST -->
+  <div class="toast-notification" id="resToast">
+    <div class="toast-icon"><i class="fas fa-check-circle"></i></div>
+    <div class="toast-body">
+      <h4 class="toast-title">Notification</h4>
+      <p class="toast-text" id="toastMessage">Thank you for connecting with Restaurant.</p>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer-section">
+    <div class="section-container">
+      <div class="footer-grid-wrapper">
+        <div class="footer-col-nav">
+          <ul class="footer-nav-list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="events.html">Events</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="reservation.html">Reservation</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col-newsletter">
+          <p class="news-line-1">Join our mailing list for updates,</p>
+          <p class="news-line-2">Get news &amp; offers events.</p>
+          <form class="footer-subscribe-form" id="newsletterForm">
+            <div class="subscribe-input-pill">
+              <input type="email" placeholder="Email" id="newsletterEmail" required />
+              <button type="submit" class="subscribe-pill-btn">Subscribe</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="footer-col-contacts">
+          <div class="contacts-title-wrap">
+            <span class="contacts-heading">Contacts</span>
+          </div>
+          <p class="contact-line contact-phone">+380-777-77-77</p>
+          <p class="contact-line contact-address">Kostandi, 7, Odesa, Ukraine</p>
+          <p class="contact-line contact-email">reservations@restaurant.com</p>
+          <div class="footer-social-icons">
+            <a href="#" class="social-icon" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-icon" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="social-icon" aria-label="Twitter"><i class="fab fa-x-twitter"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
+

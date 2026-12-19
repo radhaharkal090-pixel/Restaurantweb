@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us | Restaurant space &amp; Our Delicious Story &mdash; Restaurant</title>
+  <meta name="description"
+    content="Discover Restaurant space and Our Delicious Story. Immerse yourself in our Mediterranean botanical sanctuary and culinary philosophy." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@200;300;400;500;600;700&family=Italiana&family=Marcellus&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="dark-theme subpage-body">
+
+  <div class="scroll-progress-container">
+    <div class="scroll-progress-bar" id="scrollProgressBar"></div>
+  </div>
+  <canvas id="ambientCanvas" class="ambient-canvas"></canvas>
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- HEADER -->
+  <header class="header-nav" id="navbar">
+    <div class="nav-container">
+      <div class="nav-left">
+        <a href="index.html" class="logo-link">
+          <span class="logo-text">Restaurant</span>
+        </a>
+      </div>
+
+      <nav class="nav-center">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="about.html" class="nav-link active">About Us</a></li>
+          <li><a href="menu.html" class="nav-link">Menu</a></li>
+          <li><a href="events.html" class="nav-link">Events</a></li>
+          <li><a href="gallery.html" class="nav-link">Gallery</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+          <li><a href="reservation.html" class="nav-link">Reservation</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-right">
+        <a href="reservation.html" class="nav-cta-btn">Book Table</a>
+        <div class="hamburger" id="hamburger" aria-label="Toggle Navigation">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- MOBILE DRAWER -->
+  <div class="mobile-drawer" id="mobileDrawer">
+    <div class="drawer-header">
+      <span class="drawer-logo">Restaurant</span>
+      <button class="drawer-close" id="drawerClose"><i class="fas fa-times"></i></button>
+    </div>
+    <ul class="drawer-links">
+      <li><a href="index.html" class="drawer-link">Home</a></li>
+      <li><a href="about.html" class="drawer-link active">About Us</a></li>
+      <li><a href="menu.html" class="drawer-link">Menu</a></li>
+      <li><a href="events.html" class="drawer-link">Events</a></li>
+      <li><a href="gallery.html" class="drawer-link">Gallery</a></li>
+      <li><a href="contact.html" class="drawer-link">Contact</a></li>
+      <li><a href="reservation.html" class="drawer-link">Reservation</a></li>
+    </ul>
+    <div class="drawer-footer">
+      <p class="drawer-phone">+380-777-77-77</p>
+      <p class="drawer-address">Kostandi, 7, Odesa, Ukraine</p>
+    </div>
+  </div>
+
+  <main>
+    <!-- PAGE HERO BANNER -->
+    <section class="subpage-hero">
+      <video class="subpage-hero-bg subpage-hero-video" autoplay muted loop playsinline preload="auto" aria-label="Restaurant Space Video">
+        <source src="videos/restaurant_space.mp4" type="video/mp4" />
+      </video>
+      <div class="subpage-hero-overlay"></div>
+      <div class="section-container subpage-hero-content">
+        <span class="section-badge scroll-reveal" data-anim="fade-down">Discover Our Essence</span>
+        <h1 class="subpage-hero-title scroll-reveal" data-anim="fade-up">Restaurant space</h1>
+        <p class="subpage-hero-subtitle scroll-reveal" data-anim="fade-up">
+          Where architectural elegance meets pristine Mediterranean coastal nature, creating a timeless culinary
+          sanctuary.
+        </p>
+      </div>
+    </section>
+
+    <!-- DETAILED ABOUT & STORY SECTION -->
+    <section class="about-section" style="padding-top: 80px;">
+      <div class="section-container">
+        <div class="story-grid">
+          <!-- Left: Story Text -->
+          <div class="story-text-col scroll-reveal" data-anim="fade-right">
+            <span class="section-badge">Our Origins</span>
+            <div class="echo-story-title">
+              <span class="echo-story-layer echo-story-2" aria-hidden="true">Our Delicious Story</span>
+              <span class="echo-story-layer echo-story-1" aria-hidden="true">Our Delicious Story</span>
+              <h2 class="echo-story-main">Our Delicious Story</h2>
+            </div>
+            <p class="story-paragraph">
+              Restaurant is not just a dining establishment; it is a profound celebration of sensory delight.
+              Nestled along the sun-drenched coastline of Odesa, we envisioned a sanctuary where pristine nature
+              seamlessly converges with contemporary gastronomy.
+            </p>
+            <p class="story-paragraph" style="margin-top: 16px;">
+              Every stone, every leaf under our floral pergola, and every hand-selected ingredient on our plates tells a
+              chapter of devotion. Our team spent over a year collaborating with local biodynamic growers, regional
+              artisanal cheesemakers, and sustainable fishermen to assemble an extraordinary farm-to-table symphony.
+            </p>
+            <div style="margin-top: 32px; display: flex; gap: 28px;">
+              <div>
+                <span
+                  style="font-family: var(--font-serif); font-size: 2.4rem; color: #d1b468; display: block; font-weight: 600;">100%</span>
+                <span
+                  style="font-size: 0.82rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1px;">Organic
+                  Ingredients</span>
+              </div>
+              <div style="width: 1px; background: rgba(255,255,255,0.12);"></div>
+              <div>
+                <span
+                  style="font-family: var(--font-serif); font-size: 2.4rem; color: #d1b468; display: block; font-weight: 600;">380+</span>
+                <span
+                  style="font-size: 0.82rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1px;">Cellar
+                  Vintages</span>
+              </div>
+              <div style="width: 1px; background: rgba(255,255,255,0.12);"></div>
+              <div>
+                <span
+                  style="font-family: var(--font-serif); font-size: 2.4rem; color: #d1b468; display: block; font-weight: 600;">4.9&#9733;</span>
+                <span
+                  style="font-size: 0.82rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1px;">Visitor
+                  Acclaim</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Greenhouse Window Frame with 3D Tilt -->
+          <div class="story-media-col scroll-reveal" data-anim="fade-left">
+            <div class="window-frame-wrapper" data-tilt>
+              <img src="images/patio_cand2.jpg" alt="Restaurant Luxury Dining Room" class="window-frame-img" />
+              <div class="window-frame-border"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- THE THREE SPACES CARDS -->
+    <section class="services-section" style="background: #111215; padding: 100px 0;">
+      <div class="section-container">
+        <div style="text-align: center; max-width: 680px; margin: 0 auto 60px;">
+          <span class="section-badge">Atmosphere &amp; Design</span>
+          <h2 class="section-main-heading">Explore Our Sanctuary</h2>
+          <p style="color: var(--text-dim); font-size: 0.95rem; margin-top: 10px;">
+            Choose from three distinct architectural environments tailored for intimate dinners, celebratory banquets,
+            and serene afternoon aperitifs.
+          </p>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px;">
+          <!-- Space 1 -->
+          <div class="service-icon-card" data-tilt
+            style="padding: 36px 28px; text-align: left; background: rgba(25, 27, 32, 0.7); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; transition: transform 0.3s ease, border-color 0.3s ease;">
+            <div class="svc-icon-box" style="margin-bottom: 20px;">
+              <i class="fas fa-sun" style="font-size: 1.8rem; color: #d1b468;"></i>
+            </div>
+            <h3 style="font-family: var(--font-serif); font-size: 1.6rem; color: #ffffff; margin-bottom: 10px;">The
+              Coastal Patio</h3>
+            <p style="font-size: 0.88rem; color: var(--text-dim); line-height: 1.7;">
+              Dine under lush bougainvillea pergolas with panoramic sunrise and sunset views over the coastal waters.
+              Soft morning sea breezes and gentle candlelit evenings.
+            </p>
+          </div>
+
+          <!-- Space 2 -->
+          <div class="service-icon-card" data-tilt
+            style="padding: 36px 28px; text-align: left; background: rgba(25, 27, 32, 0.7); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; transition: transform 0.3s ease, border-color 0.3s ease;">
+            <div class="svc-icon-box" style="margin-bottom: 20px;">
+              <i class="fas fa-seedling" style="font-size: 1.8rem; color: #d1b468;"></i>
+            </div>
+            <h3 style="font-family: var(--font-serif); font-size: 1.6rem; color: #ffffff; margin-bottom: 10px;">
+              Botanical Conservatory</h3>
+            <p style="font-size: 0.88rem; color: var(--text-dim); line-height: 1.7;">
+              Floor-to-ceiling blackened steel grid windows, fluted pendant lamps, and an enclosed living greenhouse
+              that brings the vitality of nature right to your table.
+            </p>
+          </div>
+
+          <!-- Space 3 -->
+          <div class="service-icon-card" data-tilt
+            style="padding: 36px 28px; text-align: left; background: rgba(25, 27, 32, 0.7); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; transition: transform 0.3s ease, border-color 0.3s ease;">
+            <div class="svc-icon-box" style="margin-bottom: 20px;">
+              <i class="fas fa-wine-glass-alt" style="font-size: 1.8rem; color: #d1b468;"></i>
+            </div>
+            <h3 style="font-family: var(--font-serif); font-size: 1.6rem; color: #ffffff; margin-bottom: 10px;">The
+              Cellar &amp; Lounge</h3>
+            <p style="font-size: 0.88rem; color: var(--text-dim); line-height: 1.7;">
+              Live-edge walnut tables, woven wicker lounge seating, and a rare collection of Italian and French vintage
+              wines curated by our head sommelier.
+            </p>
+          </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 50px;">
+          <a href="reservation.html" class="pill-outline-btn" style="padding: 13px 38px;">
+            <span>Reserve A Table in Restaurant space</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- CONFIRMATION TOAST -->
+  <div class="toast-notification" id="resToast">
+    <div class="toast-icon"><i class="fas fa-check-circle"></i></div>
+    <div class="toast-body">
+      <h4 class="toast-title">Notification</h4>
+      <p class="toast-text" id="toastMessage">Thank you for connecting with Restaurant.</p>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer-section">
+    <div class="section-container">
+      <div class="footer-grid-wrapper">
+        <div class="footer-col-nav">
+          <ul class="footer-nav-list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="events.html">Events</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="reservation.html">Reservation</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col-newsletter">
+          <p class="news-line-1">Join our mailing list for updates,</p>
+          <p class="news-line-2">Get news &amp; offers events.</p>
+          <form class="footer-subscribe-form" id="newsletterForm">
+            <div class="subscribe-input-pill">
+              <input type="email" placeholder="Email" id="newsletterEmail" required />
+              <button type="submit" class="subscribe-pill-btn">Subscribe</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="footer-col-contacts">
+          <div class="contacts-title-wrap">
+            <span class="contacts-heading">Contacts</span>
+          </div>
+          <p class="contact-line contact-phone">+380-777-77-77</p>
+          <p class="contact-line contact-address">Kostandi, 7, Odesa, Ukraine</p>
+          <p class="contact-line contact-email">reservations@restaurant.com</p>
+          <div class="footer-social-icons">
+            <a href="#" class="social-icon" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-icon" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="social-icon" aria-label="Twitter"><i class="fab fa-x-twitter"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

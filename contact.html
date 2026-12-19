@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us | Location, Hours &amp; Inquiries &mdash; Restaurant</title>
+  <meta name="description"
+    content="Get in touch with Restaurant. Located at Kostandi, 7, Odesa, Ukraine. Reach out for private dining inquiries and reservations." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@200;300;400;500;600;700&family=Italiana&family=Marcellus&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="dark-theme subpage-body">
+
+  <div class="scroll-progress-container">
+    <div class="scroll-progress-bar" id="scrollProgressBar"></div>
+  </div>
+  <canvas id="ambientCanvas" class="ambient-canvas"></canvas>
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- HEADER -->
+  <header class="header-nav" id="navbar">
+    <div class="nav-container">
+      <div class="nav-left">
+        <a href="index.html" class="logo-link">
+          <span class="logo-text">Restaurant</span>
+        </a>
+      </div>
+
+      <nav class="nav-center">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="about.html" class="nav-link">About Us</a></li>
+          <li><a href="menu.html" class="nav-link">Menu</a></li>
+          <li><a href="events.html" class="nav-link">Events</a></li>
+          <li><a href="gallery.html" class="nav-link">Gallery</a></li>
+          <li><a href="contact.html" class="nav-link active">Contact</a></li>
+          <li><a href="reservation.html" class="nav-link">Reservation</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-right">
+        <a href="reservation.html" class="nav-cta-btn">Book Table</a>
+        <div class="hamburger" id="hamburger" aria-label="Toggle Navigation">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MOBILE DRAWER -->
+  <div class="mobile-drawer" id="mobileDrawer">
+    <div class="drawer-header">
+      <span class="drawer-logo">Restaurant</span>
+      <button class="drawer-close" id="drawerClose"><i class="fas fa-times"></i></button>
+    </div>
+    <ul class="drawer-links">
+      <li><a href="index.html" class="drawer-link">Home</a></li>
+      <li><a href="about.html" class="drawer-link">About Us</a></li>
+      <li><a href="menu.html" class="drawer-link">Menu</a></li>
+      <li><a href="events.html" class="drawer-link">Events</a></li>
+      <li><a href="gallery.html" class="drawer-link">Gallery</a></li>
+      <li><a href="contact.html" class="drawer-link active">Contact</a></li>
+      <li><a href="reservation.html" class="drawer-link">Reservation</a></li>
+    </ul>
+    <div class="drawer-footer">
+      <p class="drawer-phone">+380-777-77-77</p>
+      <p class="drawer-address">Kostandi, 7, Odesa, Ukraine</p>
+    </div>
+  </div>
+
+  <main>
+    <!-- PAGE HERO BANNER -->
+    <section class="subpage-hero" style="min-height: 44vh;">
+      <video class="subpage-hero-bg subpage-hero-video" autoplay muted loop playsinline preload="auto"
+        aria-label="Find and Contact Us Restaurant Video">
+        <source src="videos/contact_dining.mp4" type="video/mp4" />
+      </video>
+      <div class="subpage-hero-overlay"></div>
+      <div class="section-container subpage-hero-content">
+        <span class="section-badge scroll-reveal" data-anim="fade-down">Connect With Us</span>
+        <h1 class="subpage-hero-title scroll-reveal" data-anim="fade-up">Find &amp; Contact Us</h1>
+        <p class="subpage-hero-subtitle scroll-reveal" data-anim="fade-up">
+          Located in the tranquil coastal enclave of Odesa. We look forward to answering your questions and organizing
+          your special visits.
+        </p>
+      </div>
+    </section>
+
+    <!-- CONTACT DETAILS & INQUIRY FORM -->
+    <section class="contact-section" style="padding: 70px 0 110px;">
+      <div class="section-container">
+
+        <div
+          style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 48px; align-items: start;">
+
+          <!-- Left: Contact Details Cards -->
+          <div>
+            <span class="section-badge">Direct Information</span>
+            <h2 class="section-main-heading" style="margin-bottom: 24px;">Visiting Restaurant</h2>
+            <p style="color: var(--text-dim); line-height: 1.7; font-size: 0.95rem; margin-bottom: 36px;">
+              Whether planning a romantic dinner under the stars, a business lunch in our conservatory, or a private
+              celebratory event, our team is at your complete service.
+            </p>
+
+            <div style="display: flex; flex-direction: column; gap: 20px;">
+              <!-- Address -->
+              <div class="service-icon-card" data-tilt
+                style="display: flex; align-items: center; gap: 20px; padding: 22px; background: rgba(22, 24, 29, 0.7); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px;">
+                <div
+                  style="width: 48px; height: 48px; border-radius: 50%; background: rgba(198,168,88,0.15); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                  <i class="fas fa-map-marker-alt" style="color: #d1b468; font-size: 1.2rem;"></i>
+                </div>
+                <div>
+                  <h4 style="color: #fff; font-size: 1.05rem; margin-bottom: 3px;">Our Location</h4>
+                  <p style="color: var(--text-dim); font-size: 0.88rem;">Kostandi, 7, Odesa, Ukraine</p>
+                </div>
+              </div>
+
+              <!-- Phone -->
+              <div class="service-icon-card" data-tilt
+                style="display: flex; align-items: center; gap: 20px; padding: 22px; background: rgba(22, 24, 29, 0.7); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px;">
+                <div
+                  style="width: 48px; height: 48px; border-radius: 50%; background: rgba(198,168,88,0.15); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                  <i class="fas fa-phone-alt" style="color: #d1b468; font-size: 1.2rem;"></i>
+                </div>
+                <div>
+                  <h4 style="color: #fff; font-size: 1.05rem; margin-bottom: 3px;">Direct Telephone</h4>
+                  <p style="color: var(--text-dim); font-size: 0.88rem;">+380-777-77-77</p>
+                </div>
+              </div>
+
+              <!-- Email -->
+              <div class="service-icon-card" data-tilt
+                style="display: flex; align-items: center; gap: 20px; padding: 22px; background: rgba(22, 24, 29, 0.7); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px;">
+                <div
+                  style="width: 48px; height: 48px; border-radius: 50%; background: rgba(198,168,88,0.15); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                  <i class="fas fa-envelope" style="color: #d1b468; font-size: 1.2rem;"></i>
+                </div>
+                <div>
+                  <h4 style="color: #fff; font-size: 1.05rem; margin-bottom: 3px;">Reservations &amp; Concierge</h4>
+                  <p style="color: var(--text-dim); font-size: 0.88rem;">reservations@restaurant.com</p>
+                </div>
+              </div>
+
+              <!-- Opening Hours -->
+              <div class="service-icon-card" data-tilt
+                style="display: flex; align-items: center; gap: 20px; padding: 22px; background: rgba(22, 24, 29, 0.7); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px;">
+                <div
+                  style="width: 48px; height: 48px; border-radius: 50%; background: rgba(198,168,88,0.15); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                  <i class="far fa-clock" style="color: #d1b468; font-size: 1.2rem;"></i>
+                </div>
+                <div>
+                  <h4 style="color: #fff; font-size: 1.05rem; margin-bottom: 3px;">Operating Hours</h4>
+                  <p style="color: var(--text-dim); font-size: 0.88rem;">Monday &ndash; Friday: 09:00 &ndash; 23:00</p>
+                  <p style="color: var(--text-dim); font-size: 0.88rem;">Saturday &ndash; Sunday: 10:00 &ndash; 01:00
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Interactive Inquiry Form -->
+          <div class="res-form-glass-card" data-tilt
+            style="background: rgba(18, 20, 24, 0.85); backdrop-filter: blur(24px); border: 1px solid rgba(255,255,255,0.1); border-radius: 20px; padding: 36px; box-shadow: 0 24px 60px rgba(0,0,0,0.65);">
+            <h3 style="font-family: var(--font-serif); font-size: 1.8rem; color: #fff; margin-bottom: 8px;">Send Us A
+              Message</h3>
+            <p style="color: var(--text-dim); font-size: 0.88rem; margin-bottom: 24px;">For private event bookings,
+              press inquiries, or special catering requests.</p>
+
+            <form id="contactInquiryForm">
+              <div style="margin-bottom: 18px;">
+                <div class="res-field-pill">
+                  <input type="text" id="contactName" placeholder="Your Name" required />
+                </div>
+              </div>
+              <div style="margin-bottom: 18px;">
+                <div class="res-field-pill">
+                  <input type="email" id="contactEmail" placeholder="Your Email" required />
+                </div>
+              </div>
+              <div style="margin-bottom: 18px;">
+                <div class="res-field-pill">
+                  <input type="text" id="contactSubject" placeholder="Subject / Event Type" required />
+                </div>
+              </div>
+              <div style="margin-bottom: 24px;">
+                <div class="res-field-pill" style="height: auto; border-radius: 12px; padding: 12px 18px;">
+                  <textarea id="contactMessage" rows="4" placeholder="How can our hospitality team assist you?" required
+                    style="width: 100%; background: transparent; border: none; color: #fff; font-size: 0.9rem; outline: none; resize: vertical;"></textarea>
+                </div>
+              </div>
+              <button type="submit" class="pill-outline-btn"
+                style="width: 100%; padding: 13px 0; background: #fff; color: #000; font-weight: 500;">
+                <span>Send Message</span>
+              </button>
+            </form>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- CONFIRMATION TOAST -->
+  <div class="toast-notification" id="resToast">
+    <div class="toast-icon"><i class="fas fa-check-circle"></i></div>
+    <div class="toast-body">
+      <h4 class="toast-title">Message Sent</h4>
+      <p class="toast-text" id="toastMessage">Your message has been received. Our concierge will respond shortly.</p>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer-section">
+    <div class="section-container">
+      <div class="footer-grid-wrapper">
+        <div class="footer-col-nav">
+          <ul class="footer-nav-list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="events.html">Events</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="reservation.html">Reservation</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col-newsletter">
+          <p class="news-line-1">Join our mailing list for updates,</p>
+          <p class="news-line-2">Get news &amp; offers events.</p>
+          <form class="footer-subscribe-form" id="newsletterForm">
+            <div class="subscribe-input-pill">
+              <input type="email" placeholder="Email" id="newsletterEmail" required />
+              <button type="submit" class="subscribe-pill-btn">Subscribe</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="footer-col-contacts">
+          <div class="contacts-title-wrap">
+            <span class="contacts-heading">Contacts</span>
+          </div>
+          <p class="contact-line contact-phone">+380-777-77-77</p>
+          <p class="contact-line contact-address">Kostandi, 7, Odesa, Ukraine</p>
+          <p class="contact-line contact-email">reservations@restaurant.com</p>
+          <div class="footer-social-icons">
+            <a href="#" class="social-icon" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-icon" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="social-icon" aria-label="Twitter"><i class="fab fa-x-twitter"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
